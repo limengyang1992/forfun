@@ -1,0 +1,71 @@
+# Scraper Configuration
+# ---------------------
+
+general:
+  output_dir: "./output"
+  log_level: "INFO"
+  # Maximum concurrent PDF downloads
+  max_concurrent_downloads: 3
+  # Request timeout in seconds
+  timeout: 30
+
+anti_detection:
+  # Delay range between requests (seconds)
+  min_delay: 1.5
+  max_delay: 4.0
+  # Delay between page navigations (seconds)
+  page_delay_min: 2.0
+  page_delay_max: 5.0
+  # Max retries on failure
+  max_retries: 3
+  # Use Playwright browser (recommended for bypassing JS-based protection)
+  use_playwright: true
+  # Headless browser mode (set false for debugging)
+  headless: true
+
+proxy:
+  # Optional: set a proxy to rotate IPs
+  enabled: false
+  # Examples:
+  #   http://user:pass@proxy.example.com:8080
+  #   socks5://127.0.0.1:1080
+  url: ""
+  # Rotate through multiple proxies (one per line)
+  pool: []
+
+ti:
+  base_url: "https://www.ti.com"
+  # TI product category entry points
+  category_urls:
+    - "https://www.ti.com/en-us/amplifier-circuit/overview.html"
+    - "https://www.ti.com/en-us/data-converters/overview.html"
+    - "https://www.ti.com/en-us/microcontrollers-mcus/overview.html"
+    - "https://www.ti.com/en-us/power-management/overview.html"
+    - "https://www.ti.com/en-us/interface/overview.html"
+    - "https://www.ti.com/en-us/logic/overview.html"
+    - "https://www.ti.com/en-us/clocks-timing/overview.html"
+    - "https://www.ti.com/en-us/wireless-connectivity/overview.html"
+    - "https://www.ti.com/en-us/sensors/overview.html"
+    - "https://www.ti.com/en-us/motor-drivers/overview.html"
+  # TI internal product search API (discovered by browser DevTools)
+  search_api: "https://www.ti.com/store/ti/en/p/product/"
+  # Max products per category (0 = unlimited)
+  max_products: 0
+  output_subdir: "ti"
+
+adi:
+  base_url: "https://www.analog.com"
+  # ADI product category entry points
+  category_urls:
+    - "https://www.analog.com/en/products/amplifiers.html"
+    - "https://www.analog.com/en/products/analog-to-digital-converters.html"
+    - "https://www.analog.com/en/products/digital-to-analog-converters.html"
+    - "https://www.analog.com/en/products/power-management.html"
+    - "https://www.analog.com/en/products/interface-isolation.html"
+    - "https://www.analog.com/en/products/rf-microwave.html"
+    - "https://www.analog.com/en/products/clock-timing.html"
+    - "https://www.analog.com/en/products/sensors-mems.html"
+    - "https://www.analog.com/en/products/processors-dsp.html"
+  # Max products per category (0 = unlimited)
+  max_products: 0
+  output_subdir: "adi"
